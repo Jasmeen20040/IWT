@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Course Syllabus and Schedule for 26CSE0106 - Introduction to Web Technologies, Chitkara University.">
+    <title>26CSE0106: Introduction to Web Technologies | Chitkara University</title>
+    <style>
+        /* 1. Basic CSS Reset & Global Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: #212529;
+            background-color: #f8f9fa;
+        }
+
+        a {
+            color: #c8102e; /* Chitkara Signature Red */
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover, a:focus {
+            color: #8b0000;
+            text-decoration: underline;
+        }
+          /* 2. Header & Branding*/
+        header {
+            background-color: #c8102e;
+            color: #ffffff;
+            padding: 1.25rem 2rem;
+            border-bottom: 4px solid #8b0000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .header-logo {
+            max-height: 55px;
+            width: auto;
+            background: #ffffff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .header-text h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .header-text p {
+            font-size: 0.95rem;
+            color: #ffe6e6;
+        }
+           /*3. Sticky Navigation Bar*/
+        nav {
+            background-color: #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #c8102e;
+        }
+
+        nav ul {
+            max-width: 1200px;
+            margin: 0 auto;
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            display: block;
+            color: #ffffff;
+            padding: 0.85rem 1.2rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover {
+            background-color: #c8102e;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        /* 4. Two-Column Layout (Main Content + Sidebar)*/
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        main {
+            flex: 3;
+            min-width: 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        aside {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+           /*5. Sections & Typography*/
+        section {
+            background: #ffffff;
+            padding: 1.75rem;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+        }
+
+        section h2 {
+            color: #c8102e;
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #c8102e;
+            padding-bottom: 0.4rem;
+        }
+
+        section h3 {
+            color: #212529;
+            font-size: 1.15rem;
+            margin: 1.25rem 0 0.5rem;
+        }
+          /* 6. Lists Styling (Unordered, Ordered, Nested)*/
+        ul, ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Nested List Styling */
+        ul ul, ol ul, ul ol, ol ol {
+            margin-top: 0.4rem;
+            margin-bottom: 0.4rem;
+            padding-left: 1.5rem;
+        }
+
+        .syllabus-list > li {
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            color: #212529;
+        }
+
+        .syllabus-list > li > ul {
+            font-weight: normal;
+            color: #495057;
+        }
+          /* 7. Tables (Schedules & Grading)*/
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        caption {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #495057;
+            margin-bottom: 0.6rem;
+            text-align: left;
+        }
+
+        thead tr {
+            background-color: #c8102e;
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            border: 1px solid #dee2e6;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tbody tr:hover {
+            background-color: #fff2f2;
+        }
+
+        tfoot tr {
+            background-color: #e9ecef;
+            font-weight: bold;
+        }
+         /*  8. Aside Widgets & Cards*/
+        .widget {
+            background: #ffffff;
+            padding: 1.25rem;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+            border-top: 3px solid #c8102e;
+        }
+
+        .widget h3 {
+            color: #c8102e;
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 0.35rem;
+        }
+
+        .info-badge {
+            display: inline-block;
+            background-color: #c8102e;
+            color: #ffffff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+           /*9. Footer*/ 
+        footer {
+            background-color: #1a1a1a;
+            color: #f8f9fa;
+            padding: 2.5rem 1rem 1.25rem;
+            border-top: 4px solid #c8102e;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #333333;
+        }
+
+        footer h4 {
+            color: #ff6b6b;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        footer address {
+            font-style: normal;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 1rem auto 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #adb5bd;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & University Branding -->
+    <header>
+        <div class="header-container">
+            <img src="Chitkara_Logo.jpg" alt="Chitkara University Logo" class="header-logo">
+            <div class="header-text">
+                <h1>26CSE0106: Introduction to Web Technologies</h1>
+                <p>Department of Computer Science &amp; Engineering | Chitkara University</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Links (Hyperlinks to In-Page Sections) -->
+    <nav aria-label="Course Navigation Bar">
+        <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#prerequisites">Prerequisites</a></li>
+            <li><a href="#syllabus">Syllabus</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#grading">Grading</a></li>
+            <li><a href="#workflow">Lab Workflow</a></li>
+            <li><a href="#resources">Resources</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Container Layout -->
+    <div class="container">
+
+        <!-- Main Column -->
+        <main>
+
+            <!-- Section 1: Overview & Learning Outcomes -->
+            <section id="overview">
+                <h2>1. Course Overview &amp; Learning Outcomes</h2>
+                <p>
+                    <strong>26CSE0106: Introduction to Web Technologies</strong> provides an exhaustive, practical foundation in modern web design, client-side markup, cascading styling, and basic browser-server interactions. Students develop hands-on experience structuring accessible HTML5 documents and debugging layouts using industry-standard developer tools.
+                </p>
+
+                <h3>Course Learning Outcomes (CLOs)</h3>
+                <!-- Unordered List Example -->
+                <ul>
+                    <li>Construct standards-compliant, semantic HTML5 document outlines with landmark tags.</li>
+                    <li>Design fluid, responsive web layouts using modern CSS Flexbox and Grid.</li>
+                    <li>Differentiate HTTP request-response cycles, status codes, and web caching mechanisms.</li>
+                    <li>Inspect network activity, DOM nodes, and styles using browser Developer Tools.</li>
+                    <li>Deploy structured portfolio repositories using Git and GitHub Classroom.</li>
+                </ul>
+            </section>
+
+            <!-- Section 2: Prerequisites & Required Setup -->
+            <section id="prerequisites">
+                <h2>2. Prerequisites &amp; Technical Requirements</h2>
+                <p>Students registering for this course should meet the following foundational criteria:</p>
+
+                <!-- Unordered List with Links -->
+                <ul>
+                    <li><strong>Academic Prerequisite:</strong> Successful completion of <em>Structured Programming Concepts in C</em> (26CSE0105).</li>
+                    <li><strong>Basic Computer Literacy:</strong> Familiarity with command-line terminals, text editors, and directory trees.</li>
+                    <li><strong>Installed Software Stack:</strong>
+                        <!-- Nested Unordered List Example -->
+                        <ul>
+                            <li><a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">Visual Studio Code</a> (Recommended Editor)</li>
+                            <li><a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">Google Chrome</a> or <a href="https://www.mozilla.org/firefox/" target="_blank" rel="noopener noreferrer">Mozilla Firefox</a> (for DevTools)</li>
+                            <li><a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer">Git Source Control Client</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Section 3: Detailed Syllabus (Nested Lists) -->
+            <section id="syllabus">
+                <h2>3. Modular Course Syllabus</h2>
+                <p>The course curriculum is partitioned into four core modules combining theory and practical portfolio development:</p>
+
+                <!-- Nested List: Ordered List containing Unordered Lists -->
+                <ol class="syllabus-list">
+                    <li>
+                        Module 1: Web Architecture &amp; Client-Server Fundamentals
+                        <ul>
+                            <li>Internet vs. World Wide Web (WWW) protocols.</li>
+                            <li>Client-Server communication model: HTTP/1.1 and HTTP/2.</li>
+                            <li>Uniform Resource Identifiers (URIs) and URL composition.</li>
+                            <li>HTTP verbs (`GET`, `POST`, `PUT`, `DELETE`) and status codes (200, 301, 404, 500).</li>
+                            <li>Browser rendering pipeline: DOM tree construction and CSSOM.</li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        Module 2: Semantic HTML5 Markup &amp; Data Structures
+                        <ul>
+                            <li>Doctype declaration, metadata, and character encoding (`UTF-8`).</li>
+                            <li>Landmark elements: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, and <code>&lt;footer&gt;</code>.</li>
+                            <li>List structuring: ordered (`&lt;ol&gt;`), unordered (`&lt;ul&gt;`), and description lists (`&lt;dl&gt;`).</li>
+                            <li>Accessible tabular data: <code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;th&gt;</code>, and <code>&lt;caption&gt;</code>.</li>
+                            <li>Interactive forms: inputs, labels, validation constraints, and radio/checkbox groups.</li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        Module 3: Styling, Cascading Rules &amp; Modern Layouts
+                        <ul>
+                            <li>CSS syntax, selectors, specificity hierarchy, and inheritance rules.</li>
+                            <li>The CSS Box Model: content, padding, border, and margin calculation.</li>
+                            <li>One-dimensional layout mechanics with Flexbox.</li>
+                            <li>Two-dimensional grid systems with CSS Grid.</li>
+                            <li>Media queries and viewport configuration for mobile-first responsiveness.</li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        Module 4: Practical Portfolio &amp; Network Debugging
+                        <ul>
+                            <li>Inspecting the live DOM and styles using Browser DevTools.</li>
+                            <li>Network panel analysis: measuring latency, cache hits, and payload sizes.</li>
+                            <li>Web Accessibility Guidelines (WCAG 2.1) and ARIA attributes.</li>
+                            <li>Hosting static student portfolios via GitHub Pages.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Section 4: Schedule (Data Table Example 1) -->
+            <section id="schedule">
+                <h2>4. Weekly Lecture &amp; Lab Schedule</h2>
+                <p>Refer to the timetable below for weekly lecture topics, laboratory practical assignments, and milestone dates:</p>
+
+                <div class="table-responsive">
+                    <table>
+                        <caption>Table 1: 14-Week Academic Delivery Schedule</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Week</th>
+                                <th scope="col">Theory Lecture Topic</th>
+                                <th scope="col">Lab Practical Exercise</th>
+                                <th scope="col">Deliverable Due</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Week 1</td>
+                                <td>Evolution of Web, HTTP Architecture, and Client-Server Model</td>
+                                <td>Lab 01: DevTools Setup &amp; Network Packet Inspection</td>
+                                <td>Sign-off in Lab</td>
+                            </tr>
+                            <tr>
+                                <td>Week 2</td>
+                                <td>Semantic HTML5 Document Structure &amp; Text Elements</td>
+                                <td>Lab 02: Building a Department Profile Page</td>
+                                <td>Assignment 1</td>
+                            </tr>
+                            <tr>
+                                <td>Week 3</td>
+                                <td>Ordered, Unordered &amp; Nested Lists; Hyperlinking Strategies</td>
+                                <td>Lab 03: Constructing a Comprehensive Course Portal</td>
+                                <td>Sign-off in Lab</td>
+                            </tr>
+                            <tr>
+                                <td>Week 4</td>
+                                <td>Data Representation with Accessible HTML Tables</td>
+                                <td>Lab 04: Weekly Timetable &amp; Marks Matrix</td>
+                                <td>Assignment 2</td>
+                            </tr>
+                            <tr>
+                                <td>Week 5</td>
+                                <td>Form Controls, Labels, and Validation Attributes</td>
+                                <td>Lab 05: Academic Registration &amp; Feedback Form</td>
+                                <td>Sign-off in Lab</td>
+                            </tr>
+                            <tr>
+                                <td>Week 6</td>
+                                <td>CSS Fundamentals: Selectors, Specificity &amp; Color Schemes</td>
+                                <td>Lab 06: Styling HTML Content with External Sheets</td>
+                                <td>Assignment 3</td>
+                            </tr>
+                            <tr>
+                                <td>Week 7</td>
+                                <td>Deep Dive: The CSS Box Model &amp; Margin Collapse</td>
+                                <td>Lab 07: Box Model Calculation &amp; Card Layouts</td>
+                                <td>Sign-off in Lab</td>
+                            </tr>
+                            <tr>
+                                <td>Week 8</td>
+                                <td><strong>Mid-Term Evaluation (Sessional Examination 1)</strong></td>
+                                <td>Practical Examination: Semantic Coding Test</td>
+                                <td>Mid-Term Score</td>
+                            </tr>
+                            <tr>
+                                <td>Week 9</td>
+                                <td>Flexbox: Direction, Alignment, and Flexible Wrapping</td>
+                                <td>Lab 08: Responsive Navigation &amp; Card Rows</td>
+                                <td>Assignment 4</td>
+                            </tr>
+                            <tr>
+                                <td>Week 10</td>
+                                <td>CSS Grid: Templates, Tracks, Fractions &amp; Areas</td>
+                                <td>Lab 09: Designing a Multi-column Portal Layout</td>
+                                <td>Sign-off in Lab</td>
+                            </tr>
+                            <tr>
+                                <td>Week 11</td>
+                                <td>Media Queries &amp; Responsive Web Design Principles</td>
+                                <td>Lab 10: Mobile-First Department Webpage</td>
+                                <td>Assignment 5</td>
+                            </tr>
+                            <tr>
+                                <td>Week 12</td>
+                                <td>Web Accessibility (WCAG 2.1) &amp; ARIA Semantics</td>
+                                <td>Lab 11: Accessibility Audits with Lighthouse</td>
+                                <td>Audit Report</td>
+                            </tr>
+                            <tr>
+                                <td>Week 13</td>
+                                <td>Version Control with Git &amp; GitHub Pages Hosting</td>
+                                <td>Lab 12: Deploying the Practical Portfolio</td>
+                                <td>Live Site URL</td>
+                            </tr>
+                            <tr>
+                                <td>Week 14</td>
+                                <td>Final Project Demonstrations &amp; Code Review</td>
+                                <td>Comprehensive Viva-Voce Examination</td>
+                                <td>Final Portfolio</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 5: Grading Scheme (Data Table Example 2) -->
+            <section id="grading">
+                <h2>5. Course Evaluation &amp; Grading Scheme</h2>
+                <p>Grades are computed cumulatively based on ongoing laboratory assessments, sessional examinations, and final evaluation:</p>
+
+                <div class="table-responsive">
+                    <table>
+                        <caption>Table 2: Weightage Breakdown of Course Components</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Assessment Component</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Frequency</th>
+                                <th scope="col">Weightage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Continuous Lab Evaluations</td>
+                                <td>Weekly code submission, cleanliness, and rubric checks</td>
+                                <td>Weekly (10 best)</td>
+                                <td>25%</td>
+                            </tr>
+                            <tr>
+                                <td>Practical Assignments</td>
+                                <td>5 major portfolio assignments (HTML, Lists, Tables, CSS)</td>
+                                <td>Bi-weekly</td>
+                                <td>15%</td>
+                            </tr>
+                            <tr>
+                                <td>Sessional Examinations (STs)</td>
+                                <td>Written and live coding mid-term tests (ST-1 &amp; ST-2)</td>
+                                <td>2 Sessions</td>
+                                <td>20%</td>
+                            </tr>
+                            <tr>
+                                <td>Surprise Quizzes &amp; Class Participation</td>
+                                <td>Objective online quizzes on web fundamentals and HTTP</td>
+                                <td>3 Quizzes</td>
+                                <td>10%</td>
+                            </tr>
+                            <tr>
+                                <td>End-Term Practical Examination</td>
+                                <td>Hands-on webpage development and external viva-voce</td>
+                                <td>1 Exam</td>
+                                <td>30%</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3">Total Cumulative Weightage</td>
+                                <td>100%</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 6: Ordered List - Lab Workflow -->
+            <section id="workflow">
+                <h2>6. Lab Submission Workflow (Step-by-Step)</h2>
+                <p>Follow this exact sequence when completing and committing your laboratory assignments:</p>
+
+                <!-- Ordered List Example -->
+                <ol>
+                    <li>Accept the laboratory invitation link shared on the academic portal.</li>
+                    <li>Clone your designated GitHub Classroom repository to your local workstation:
+                        <br><code>git clone &lt;your-classroom-repo-url&gt;</code>
+                    </li>
+                    <li>Open the project folder inside <strong>Visual Studio Code</strong>.</li>
+                    <li>Structure your HTML document adhering strictly to semantic HTML5 standards.</li>
+                    <li>Validate your markup against the official <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C Nu HTML Validator</a>.</li>
+                    <li>Commit and push your final code prior to the Sunday 11:59 PM deadline:
+                        <br><code>git add . &amp;&amp; git commit -m "Complete Practical Assignment" &amp;&amp; git push origin main</code>
+                    </li>
+                    <li>Obtain physical faculty sign-off in the subsequent lab session.</li>
+                </ol>
+            </section>
+
+            <!-- Section 7: External Hyperlinks & References -->
+            <section id="resources">
+                <h2>7. Reference Materials &amp; External Links</h2>
+                <p>Explore these curated documentation portals and resources to reinforce your understanding:</p>
+
+                <!-- Unordered List with External Hyperlinks -->
+                <ul>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">MDN Web Docs: HTML Elements &amp; Attributes</a> — The comprehensive standard for web developers.</li>
+                    <li><a href="https://www.w3.org/TR/html52/" target="_blank" rel="noopener noreferrer">W3C HTML 5.2 Recommendation</a> — Formal architectural specification of the web.</li>
+                    <li><a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank" rel="noopener noreferrer">CSS-Tricks: Complete Guide to Flexbox</a> — Essential reference for one-dimensional layouts.</li>
+                    <li><a href="https://web.dev/learn/css/" target="_blank" rel="noopener noreferrer">web.dev: Learn CSS by Google</a> — Modern styling best practices.</li>
+                    <li><a href="https://chalkpad.chitkara.edu.in" target="_blank" rel="noopener noreferrer">Chitkara Chalkpad Portal</a> — Internal attendance, grades, and announcement portal.</li>
+                </ul>
+            </section>
+
+        </main>
+
+        <!-- Sidebar / Aside -->
+        <aside aria-label="Course Administrative Details">
+
+            <!-- Course Meta Card -->
+            <div class="widget">
+                <span class="info-badge">Core CSE Course</span>
+                <h3>Course Metadata</h3>
+                <ul>
+                    <li><strong>Code:</strong> 26CSE0106</li>
+                    <li><strong>Credits:</strong> 4 (L: 3, T: 0, P: 2)</li>
+                    <li><strong>Semester:</strong> 1st Semester</li>
+                    <li><strong>Department:</strong> Computer Science &amp; Engineering</li>
+                </ul>
+            </div>
+
+            <!-- Instructor Information Card -->
+            <div class="widget">
+                <h3>Instructional Team</h3>
+                <p><strong>Faculty In-Charge:</strong><br> Dr. Deepinder singh</p>
+                <p><strong>Cabin:</strong> Room CS-509, Turing Block</p>
+                <p><strong>Email:</strong> <a href="mailto:jasmeen.cse@chitkara.edu.in">jasmeen.cse@chitkara.edu.in</a></p>
+                <p style="margin-top: 0.5rem;"><strong>Teaching Assistants:</strong></p>
+                <ul>
+                    <li>Dr. Harish kumar (<a href="mailto:harish.ta@chitkara.edu.in">Email</a>)</li>
+                    <li>Dr. Deepinder singh (<a href="mailto:deepinder.ta@chitkara.edu.in">Email</a>)</li>
+                </ul>
+            </div>
+
+            <!-- Office Hours Card -->
+            <div class="widget">
+                <h3>Office Hours &amp; Tutoring</h3>
+                <ul>
+                    <li><strong>Tuesdays:</strong> 3:00 PM – 5:00 PM</li>
+                    <li><strong>Thursdays:</strong> 2:00 PM – 4:00 PM</li>
+                    <li><strong>Lab Doubt Desk:</strong> Computing Lab 4, Fridays 10:00 AM – 12:00 PM</li>
+                </ul>
+            </div>
+
+            <!-- Quick Document Jump Links -->
+            <div class="widget">
+                <h3>Quick Jumps</h3>
+                <ul>
+                    <li><a href="#syllabus">Course Syllabus</a></li>
+                    <li><a href="#schedule">Lecture &amp; Lab Schedule</a></li>
+                    <li><a href="#grading">Grading Weights</a></li>
+                    <li><a href="#workflow">Submission Guide</a></li>
+                    <li><a href="#resources">External Documentation</a></li>
+                </ul>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <section style="background: transparent; border: none; padding: 0; box-shadow: none;">
+                <h4>Department of Computer Science &amp; Engineering</h4>
+                <address>
+                    Chitkara University Institute of Engineering &amp; Technology<br>
+                    Chandigarh-Patiala National Highway (NH-64)<br>
+                    Punjab, India - 140401<br>
+                    Course Inquiry: <a href="mailto:cse-courses@chitkara.edu.in" style="color: #ff8585;">cse-courses@chitkara.edu.in</a>
+                </address>
+            </section>
+
+            <section style="background: transparent; border: none; padding: 0; box-shadow: none;">
+                <h4>Accreditations &amp; Institutional Standing</h4>
+                <p style="font-size: 0.9rem; color: #ced4da;">NAAC A+ Accredited University. Curricula structured as per ACM/IEEE computer science curricular guidelines.</p>
+            </section>
+
+            <section style="background: transparent; border: none; padding: 0; box-shadow: none;">
+                <h4>Academic Portals</h4>
+                <ul>
+                    <li><a href="https://chalkpad.chitkara.edu.in" target="_blank" rel="noopener noreferrer" style="color: #ff8585;">Chalkpad ERP</a></li>
+                    <li><a href="https://classroom.github.com" target="_blank" rel="noopener noreferrer" style="color: #ff8585;">GitHub Classroom Portal</a></li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Chitkara University, Department of Computer Science &amp; Engineering. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
