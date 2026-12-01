@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Styling Demonstration: Inline, Internal & External</title>
+
+    <!-- 1. EXTERNAL CSS: Linked from an independent .css stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- 2. INTERNAL (EMBEDDED) CSS: Page-specific styling rules -->
+    <style>
+        /* Internal CSS overrides or adds components unique to this page */
+        .internal-badge {
+            display: inline-block;
+            background-color: #e2e8f0;
+            color: #2d3748;
+            font-size: 0.75rem;          /* Sizing in relative rem */
+            font-weight: 700;
+            text-transform: uppercase;   /* Text Transform */
+            padding: 3px 8px;           /* Absolute pixel padding */
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+        }
+
+        .code-snippet {
+            font-family: "Courier New", Courier, monospace; /* Monospace typography */
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 0.85rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            overflow-x: auto;
+            margin: 0.75rem 0;
+            border-left: 4px solid var(--color-primary, #c8102e);
+        }
+
+        /* Specificity Demonstration: Target a class inside an article */
+        .callout-box {
+            background-color: #fffaf0;
+            border-left: 5px solid #dd6b20;
+            padding: 1rem 1.25rem;
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+
+        .callout-box h3 {
+            color: #7b341e;
+            font-size: 1.1rem;
+            margin-bottom: 0.35rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- Header Styled via External ID Selector (#main-banner) -->
+        <header id="main-banner">
+            <h1>Web Styling Mastery</h1>
+            <p>A hands-on demonstration of Inline, Internal, and External CSS architectures.</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <main>
+
+            <!-- Introductory Explanation -->
+            <section class="callout-box">
+                <h3>Cascade &amp; Specificity Hierarchy</h3>
+                <p>
+                    CSS rules follow a defined cascade order: 
+                    <strong>Inline Styles ($1,0,0,0$)</strong> &gt; 
+                    <strong>ID Selectors ($0,1,0,0$)</strong> &gt; 
+                    <strong>Class &amp; Pseudo-Class Selectors ($0,0,1,0$)</strong> &gt; 
+                    <strong>Element Selectors ($0,0,0,1$)</strong>. 
+                    Inspect the cards below to see how each method functions in practice.
+                </p>
+            </section>
+
+            <!-- 3-Column Card Grid -->
+            <div class="demo-grid">
+
+                <!-- Card 1: External CSS Demonstration -->
+                <article class="demo-card">
+                    <span class="internal-badge">Method 1</span>
+                    <h2>External CSS</h2>
+                    <p class="styled-text">
+                        External stylesheets are declared in a standalone <code>.css</code> file and connected via the <code>&lt;link&gt;</code> element.
+                    </p>
+                    <div class="code-snippet">
+&lt;link rel="stylesheet"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;href="styles.css"&gt;
+                    </div>
+                    <p class="text-italic">
+                        Controls sitewide layout, colors, variables, and typography in one central location.
+                    </p>
+                    <a href="#external-details" class="action-link">Learn External</a>
+                </article>
+
+                <!-- Card 2: Internal CSS Demonstration -->
+                <article class="demo-card">
+                    <span class="internal-badge">Method 2</span>
+                    <h2>Internal CSS</h2>
+                    <p>
+                        Internal styles reside in a <code>&lt;style&gt;</code> block within the document's <code>&lt;head&gt;</code>.
+                    </p>
+                    <div class="code-snippet">
+&lt;style&gt;<br>
+&nbsp;&nbsp;.internal-badge {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;padding: 3px 8px;<br>
+&nbsp;&nbsp;}<br>
+&lt;/style&gt;
+                    </div>
+                    <p>
+                        The badge above and this code box are styled exclusively via <strong>Internal CSS</strong> rules.
+                    </p>
+                    <a href="#internal-details" class="action-link">Learn Internal</a>
+                </article>
+
+                <!-- Card 3: Inline CSS Demonstration -->
+                <article class="demo-card">
+                    <span class="internal-badge">Method 3</span>
+                    <h2>Inline CSS</h2>
+                    <p>
+                        Inline styles are applied directly to specific elements using the <code>style</code> HTML attribute:
+                    </p>
+
+                    <!-- INLINE CSS IN ACTION: Overriding colors, backgrounds, and borders -->
+                    <div style="background-color: #fff0f2; border: 2px dashed #c8102e; border-radius: 6px; padding: 12px; margin: 12px 0;">
+                        <p style="color: #c8102e; font-weight: bold; margin-bottom: 4px; font-size: 0.95rem;">
+                            Direct Inline Override:
+                        </p>
+                        <p style="color: #444444; font-size: 0.85rem; margin-bottom: 0;">
+                            This box has its background, border, and text colors declared directly within its own HTML tag.
+                        </p>
+                    </div>
+
+                    <a href="#inline-details" 
+                       class="action-link" 
+                       style="background-color: #212529; color: #ffffff; border-color: #212529;">
+                        Inline Button
+                    </a>
+                </article>
+
+            </div>
+
+            <!-- Typography & Text Formatting Reference Section -->
+            <section class="demo-card">
+                <h2>Typography &amp; Text Styling Showcase</h2>
+                <p>This section highlights standard CSS properties used to control text rendering:</p>
+
+                <ul style="list-style-position: inside; margin-left: 0.5rem; line-height: 2;">
+                    <li><span class="text-uppercase">Uppercase Transformation:</span> <code>text-transform: uppercase</code> with letter spacing.</li>
+                    <li><span class="text-underline">Wavy Underline Decoration:</span> <code>text-decoration: underline wavy #c8102e</code>.</li>
+                    <li><span class="text-line-through">Strikethrough / Deleted Content:</span> <code>text-decoration: line-through</code>.</li>
+                    <li><span class="text-overline">Overline Text Effect:</span> <code>text-decoration: overline</code>.</li>
+                    <li><span style="font-weight: 300; letter-spacing: 2px;">Light Weight with Letter Spacing:</span> <code>font-weight: 300; letter-spacing: 2px;</code>.</li>
+                    <li><span style="word-spacing: 8px;">Word Spacing Demonstration:</span> <code>word-spacing: 8px;</code> between individual words.</li>
+                </ul>
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Footer Landmark -->
+    <footer>
+        <p>&copy; 2026 Department of Computer Science &amp; Engineering | Practical Web Technologies Lab</p>
+    </footer>
+
+</body>
+</html>
