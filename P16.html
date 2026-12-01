@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Online Student Registration and Admissions Portal - Chitkara University">
+    <title>Student Registration Portal | Chitkara University</title>
+    <style>
+        /* =========================================
+           1. CSS Reset & Base Styling
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f6f9;
+            color: #333333;
+            padding: 20px 10px;
+        }
+
+        /* =========================================
+           2. Portal Container & Header
+           ========================================= */
+        .portal-container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid #e1e4e8;
+        }
+
+        header {
+            background-color: #c8102e; /* Chitkara Red */
+            color: #ffffff;
+            padding: 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 4px solid #8b0000;
+        }
+
+        header img {
+            max-height: 65px;
+            width: auto;
+            background: #ffffff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .header-text h1 {
+            font-size: 1.7rem;
+            margin-bottom: 4px;
+        }
+
+        .header-text p {
+            font-size: 0.95rem;
+            color: #ffe6e6;
+        }
+
+        /* =========================================
+           3. Form Layout & Fieldsets
+           ========================================= */
+        form {
+            padding: 30px 25px;
+        }
+
+        fieldset {
+            border: 1px solid #dcdfe6;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background-color: #ffffff;
+        }
+
+        legend {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #c8102e;
+            padding: 0 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #2c3e50;
+        }
+
+        .required {
+            color: #c8102e;
+            margin-left: 2px;
+        }
+
+        /* =========================================
+           4. Form Controls & HTML5 Validation Styling
+           ========================================= */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background-color: #fdfdfd;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        /* Interactive Focus State */
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #c8102e;
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.15);
+            background-color: #ffffff;
+        }
+
+        /* HTML5 Native Validation Visual Cues */
+        input:not(:placeholder-shown):valid,
+        textarea:not(:placeholder-shown):valid {
+            border-color: #28a745;
+        }
+
+        input:not(:placeholder-shown):invalid,
+        textarea:not(:placeholder-shown):invalid {
+            border-color: #dc3545;
+            background-color: #fff9f9;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        /* Radio & Checkbox Groups */
+        .choice-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 6px;
+        }
+
+        .choice-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #c8102e;
+            cursor: pointer;
+        }
+
+        .helper-text {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        /* =========================================
+           5. Form Action Buttons
+           ========================================= */
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-submit {
+            background-color: #c8102e;
+            color: #ffffff;
+        }
+
+        .btn-submit:hover {
+            background-color: #a00d24;
+        }
+
+        .btn-reset {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+
+        .btn-reset:hover {
+            background-color: #dee2e6;
+        }
+
+        .btn-draft {
+            background-color: #212529;
+            color: #ffffff;
+        }
+
+        .btn-draft:hover {
+            background-color: #000000;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer Note */
+        footer {
+            background-color: #212529;
+            color: #ced4da;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .button-group {
+                flex-direction: column-reverse;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+
+        <!-- Header: University Branding -->
+        <header>
+            <img src="Chitkara_Logo.jpg" alt="Chitkara University Logo">
+            <div class="header-text">
+                <h1>Online Student Registration Portal</h1>
+                <p>Academic Year 2025–2026 | Directorate of Student Admissions</p>
+            </div>
+        </header>
+
+        <!-- Registration Form with Native HTML5 Validation -->
+        <form action="/submit-registration" method="POST" autocomplete="on">
+
+            <!-- Fieldset 1: Personal Details & Identity -->
+            <fieldset>
+                <legend>1. Personal Details &amp; Identity</legend>
+                <div class="form-grid">
+
+                    <!-- First Name: required, minlength, maxlength, pattern -->
+                    <div class="form-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" 
+                               id="firstName" 
+                               name="firstName" 
+                               placeholder="e.g., Jasmeen" 
+                               required 
+                               minlength="2" 
+                               maxlength="35" 
+                               pattern="[A-Za-z\s]+" 
+                               title="First name must contain only letters and spaces (2 to 35 characters).">
+                        <span class="helper-text">Only alphabetic characters allowed (min 2).</span>
+                    </div>
+
+                    <!-- Last Name: required, minlength, maxlength, pattern -->
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" 
+                               id="lastName" 
+                               name="lastName" 
+                               placeholder="e.g., Kaur" 
+                               required 
+                               minlength="2" 
+                               maxlength="35" 
+                               pattern="[A-Za-z\s]+" 
+                               title="Last name must contain only letters and spaces (2 to 35 characters).">
+                        <span class="helper-text">Only alphabetic characters allowed (min 2).</span>
+                    </div>
+
+                    <!-- Date of Birth: required, min, max (Ages 16 to 30) -->
+                    <div class="form-group">
+                        <label for="dob">Date of Birth <span class="required">*</span></label>
+                        <input type="date" 
+                               id="dob" 
+                               name="dob" 
+                               required 
+                               min="1995-01-01" 
+                               max="2009-12-31" 
+                               title="Applicant must be born between 1995 and 2009.">
+                        <span class="helper-text">Eligible birth years: 1995 to 2009.</span>
+                    </div>
+
+                    <!-- Radio Buttons: Gender (required on group) -->
+                    <div class="form-group">
+                        <label>Gender <span class="required">*</span></label>
+                        <div class="choice-group">
+                            <label class="choice-label">
+                                <input type="radio" name="gender" value="female" required> Female
+                            </label>
+                            <label class="choice-label">
+                                <input type="radio" name="gender" value="male"> Male
+                            </label>
+                            <label class="choice-label">
+                                <input type="radio" name="gender" value="other"> Other
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Email: type="email", required, pattern, maxlength -->
+                    <div class="form-group">
+                        <label for="email">Institutional / Personal Email <span class="required">*</span></label>
+                        <input type="email" 
+                               id="email" 
+                               name="email" 
+                               placeholder="name@chitkara.edu.in" 
+                               required 
+                               maxlength="80" 
+                               pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" 
+                               title="Please enter a valid email address (e.g., student@chitkara.edu.in).">
+                        <span class="helper-text">Valid format: username@domain.com</span>
+                    </div>
+
+                    <!-- Phone Number: type="tel", required, pattern, minlength, maxlength -->
+                    <div class="form-group">
+                        <label for="phone">Contact Mobile Number <span class="required">*</span></label>
+                        <input type="tel" 
+                               id="phone" 
+                               name="phone" 
+                               placeholder="10-digit mobile number" 
+                               required 
+                               minlength="10" 
+                               maxlength="10" 
+                               pattern="[6-9][0-9]{9}" 
+                               title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.">
+                        <span class="helper-text">Format: 10 digits starting with 6-9.</span>
+                    </div>
+
+                    <!-- Permanent Address: textarea, required, minlength, maxlength -->
+                    <div class="form-group full-width">
+                        <label for="address">Permanent Residential Address <span class="required">*</span></label>
+                        <textarea id="address" 
+                                  name="address" 
+                                  rows="3" 
+                                  placeholder="Enter complete house/street, city, state, and 6-digit PIN code" 
+                                  required 
+                                  minlength="15" 
+                                  maxlength="200"></textarea>
+                        <span class="helper-text">Minimum 15 characters, maximum 200 characters.</span>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <!-- Fieldset 2: Academic Program & Prior Qualifications -->
+            <fieldset>
+                <legend>2. Academic Enrollment &amp; Qualifications</legend>
+                <div class="form-grid">
+
+                    <!-- Dropdown List: Degree Program (required) -->
+                    <div class="form-group">
+                        <label for="program">Degree Program <span class="required">*</span></label>
+                        <select id="program" name="program" required>
+                            <option value="" disabled selected>-- Select Degree Program --</option>
+                            <optgroup label="Undergraduate (B.E. / B.Tech)">
+                                <option value="be_cse">B.E. Computer Science &amp; Engineering</option>
+                                <option value="be_ai">B.E. CSE (Artificial Intelligence)</option>
+                                <option value="be_ece">B.E. Electronics &amp; Communication</option>
+                                <option value="be_me">B.E. Mechanical Engineering</option>
+                            </optgroup>
+                            <optgroup label="Postgraduate">
+                                <option value="mtech_cse">M.Tech Computer Science &amp; Engineering</option>
+                                <option value="mca">Master of Computer Applications (MCA)</option>
+                                <option value="mba">MBA in Technology Management</option>
+                            </optgroup>
+                            <optgroup label="Doctoral Studies">
+                                <option value="phd">Ph.D. in Computer Engineering</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <!-- Numeric Field: 12th Grade / Diploma Percentage with min, max, step -->
+                    <div class="form-group">
+                        <label for="qualifyingMarks">Qualifying Marks (12th / Diploma %) <span class="required">*</span></label>
+                        <input type="number" 
+                               id="qualifyingMarks" 
+                               name="qualifyingMarks" 
+                               placeholder="e.g., 85.50" 
+                               required 
+                               min="50" 
+                               max="100" 
+                               step="0.01" 
+                               title="Percentage must be between 50.00% (minimum eligibility) and 100.00%.">
+                        <span class="helper-text">Minimum cutoff: 50.00%, Maximum: 100.00%</span>
+                    </div>
+
+                    <!-- Radio Buttons: Residential Accommodation -->
+                    <div class="form-group">
+                        <label>Residential Accommodation <span class="required">*</span></label>
+                        <div class="choice-group">
+                            <label class="choice-label">
+                                <input type="radio" name="residence" value="hostel" required> Campus Hostel
+                            </label>
+                            <label class="choice-label">
+                                <input type="radio" name="residence" value="dayscholar"> Day Scholar (Bus Transit)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Checkboxes: Extracurricular Activities -->
+                    <div class="form-group full-width">
+                        <label>Co-Curricular Clubs &amp; Societies (Optional):</label>
+                        <div class="choice-group">
+                            <label class="choice-label">
+                                <input type="checkbox" name="clubs" value="coding"> ACM / IEEE Coding Club
+                            </label>
+                            <label class="choice-label">
+                                <input type="checkbox" name="clubs" value="robotics"> Robotics &amp; IoT Society
+                            </label>
+                            <label class="choice-label">
+                                <input type="checkbox" name="clubs" value="design"> UI/UX Design &amp; Media Cell
+                            </label>
+                            <label class="choice-label">
+                                <input type="checkbox" name="clubs" value="sports"> University Athletics
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <!-- Fieldset 3: Portal Security & Password Policy -->
+            <fieldset>
+                <legend>3. Account Security &amp; Credentials</legend>
+                <div class="form-grid">
+
+                    <!-- Password Field: pattern, minlength, maxlength, required -->
+                    <div class="form-group">
+                        <label for="password">Create Portal Password <span class="required">*</span></label>
+                        <input type="password" 
+                               id="password" 
+                               name="password" 
+                               placeholder="Min 8 characters" 
+                               required 
+                               minlength="8" 
+                               maxlength="32" 
+                               pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).{8,}" 
+                               title="Must be 8-32 characters long and include at least 1 uppercase letter, 1 lowercase letter, 1 digit, and 1 special symbol (@#$%^&+=!).">
+                        <span class="helper-text">Must include uppercase, lowercase, number &amp; symbol.</span>
+                    </div>
+
+                    <!-- Password Field: Confirm Password -->
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Portal Password <span class="required">*</span></label>
+                        <input type="password" 
+                               id="confirmPassword" 
+                               name="confirmPassword" 
+                               placeholder="Re-enter portal password" 
+                               required 
+                               minlength="8" 
+                               maxlength="32">
+                        <span class="helper-text">Must match the password entered above.</span>
+                    </div>
+
+                    <!-- Checkbox: Terms Agreement (required) -->
+                    <div class="form-group full-width">
+                        <label class="choice-label">
+                            <input type="checkbox" name="terms" id="terms" required>
+                            I declare that the information provided is correct and I accept the university code of conduct. <span class="required">*</span>
+                        </label>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <!-- Form Action Buttons -->
+            <div class="button-group">
+                <!-- Button 1: Reset -->
+                <button type="reset" class="btn-reset">Clear Form</button>
+
+                <!-- Button 2: Generic Button (Draft Save) -->
+                <button type="button" class="btn-draft" onclick="alert('Draft progress saved locally!')">Save Draft</button>
+
+                <!-- Button 3: Submit -->
+                <button type="submit" class="btn-submit">Complete Registration</button>
+            </div>
+
+        </form>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 Chitkara University. Student Admissions &amp; Academic Administration Portal.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
