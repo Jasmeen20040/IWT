@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Department of Computer Science & Engineering - Chitkara University">
+    <title>Department of Computer Science &amp; Engineering - Chitkara University</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: #222222;
+            background-color: #f8f9fa;
+        }
+
+        a {
+            color: #c8102e; /* Chitkara Red */
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive image utilities */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        header {
+            background-color: #c8102e; /* Vibrant Department Red */
+            color: #ffffff;
+            padding: 1.25rem 2rem;
+            border-bottom: 4px solid #8b0000;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .dept-logo {
+            max-height: 60px;
+            width: auto;
+            background-color: #ffffff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-title h1 {
+            font-size: 1.7rem;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-title p {
+            font-size: 0.95rem;
+            color: #ffe6e6;
+        }
+
+        /* =========================================
+           3. Navigation Bar Styling
+           ========================================= */
+        nav {
+            background-color: #1a1a1a;
+            border-bottom: 2px solid #c8102e;
+        }
+
+        nav ul {
+            max-width: 1200px;
+            margin: 0 auto;
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            display: block;
+            color: #ffffff;
+            padding: 0.85rem 1.25rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover {
+            background-color: #c8102e;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        /* =========================================
+           4. Two-Column Page Layout (Main + Aside)
+           ========================================= */
+        .page-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        main {
+            flex: 3;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        aside {
+            flex: 1;
+            min-width: 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* =========================================
+           5. Sections, Figures & Cards
+           ========================================= */
+        section {
+            background: #ffffff;
+            padding: 1.75rem;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+        }
+
+        section h2 {
+            color: #c8102e; /* Red Section Headers */
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #c8102e;
+            padding-bottom: 0.4rem;
+        }
+
+        /* Hero and Lab Banner Images */
+        .featured-figure {
+            margin: 1.25rem 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: #fdfdfd;
+        }
+
+        .featured-figure img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+        }
+
+        figcaption {
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+            color: #555555;
+            background-color: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            font-style: italic;
+        }
+
+        /* Program Cards with Thumbnails */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .program-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #c8102e; /* Red Card Accent */
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+        }
+
+        .program-card-body {
+            padding: 1rem;
+            flex: 1;
+        }
+
+        .program-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            color: #111111;
+        }
+
+        /* Articles with Event Thumbnails */
+        article {
+            border-left: 4px solid #c8102e; /* Red Article Accent */
+            padding-left: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        article:last-child {
+            margin-bottom: 0;
+        }
+
+        article h3 {
+            font-size: 1.15rem;
+            color: #212529;
+            margin-bottom: 0.25rem;
+        }
+
+        article time {
+            font-size: 0.85rem;
+            color: #666666;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin: 0.75rem 0;
+        }
+
+        /* Aside Widgets */
+        .aside-widget {
+            background: #ffffff;
+            padding: 1.25rem;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            border-top: 3px solid #c8102e;
+        }
+
+        .aside-widget h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: #c8102e;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.35rem;
+        }
+
+        .aside-widget ul {
+            list-style-position: inside;
+        }
+
+        .aside-widget ul li {
+            margin-bottom: 0.4rem;
+        }
+
+        .advising-box {
+            margin-top: 0.75rem;
+            background: #fff5f5;
+            padding: 0.6rem;
+            border-left: 3px solid #c8102e;
+            font-size: 0.85rem;
+            color: #333333;
+        }
+
+        /* =========================================
+           6. Footer Styling
+           ========================================= */
+        footer {
+            background-color: #1a1a1a;
+            color: #f8f9fa;
+            padding: 2.5rem 1rem 1rem;
+            border-top: 4px solid #c8102e;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #333333;
+        }
+
+        footer h4 {
+            color: #ff6b6b;
+            margin-bottom: 0.6rem;
+            font-size: 1rem;
+        }
+
+        footer address {
+            font-style: normal;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        footer a {
+            color: #ff8585;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 1rem auto 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #adb5bd;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            .page-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Semantic Header: University & Department Branding (Red Theme) -->
+    <header>
+        <div class="header-content">
+            <img src="Chitkara_Logo.jpg" alt="Chitkara University Logo" class="dept-logo">
+            <div class="header-title">
+                <h1>Department of Computer Science &amp; Engineering</h1>
+                <p>Chitkara University Institute of Engineering &amp; Technology</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Semantic Navigation: Main Site Menu -->
+    <nav aria-label="Department Main Navigation">
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#programs">Academic Programs</a></li>
+            <li><a href="#research">Research &amp; Labs</a></li>
+            <li><a href="#news">News &amp; Updates</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Layout Container wrapping Main & Aside -->
+    <div class="page-container">
+
+        <!-- Semantic Main: Central Subject Matter -->
+        <main>
+
+            <!-- Section 1: Department Overview with Campus Image -->
+            <section id="about">
+                <h2>Welcome to the Department</h2>
+                <p>
+                    The Department of Computer Science and Engineering at Chitkara University fosters excellence in computing education,
+                    cutting-edge research, and technological leadership. Our curriculum integrates foundational computational theory,
+                    systems programming, and modern software engineering paradigms to equip students for academia and the global technology industry.
+                </p>
+
+                <!-- Semantic Figure: Department Complex Image -->
+                <figure class="featured-figure">
+                    <img src="turing.jpg" alt="Chitkara University Academic Block and Computer Science Laboratories">
+                    <figcaption>Figure 1: Turing Hall - Home to Advanced Computing Laboratories and Innovation Centers.</figcaption>
+                </figure>
+            </section>
+
+            <!-- Section 2: Degree Programs with Visual Cards -->
+            <section id="programs">
+                <h2>Academic Programs</h2>
+                <p>Explore our undergraduate and postgraduate pathways designed to bridge academic fundamentals with practical industry implementation:</p>
+
+                <div class="programs-grid">
+                    <div class="program-card">
+                        <div class="program-card-body">
+                            <h3>B.E. in Computer Science &amp; Engineering</h3>
+                            <p>A 4-year core engineering program emphasizing algorithms, data structures, computer architecture, and distributed systems.</p>
+                        </div>
+                    </div>
+
+                    <div class="program-card">
+                       
+                        <div class="program-card-body">
+                            <h3>M.Tech in Computer Science &amp; Engineering</h3>
+                            <p>Advanced studies in cloud computing, microservices, artificial intelligence, and automated software verification.</p>
+                        </div>
+                    </div>
+
+                    <div class="program-card">
+                        <div class="program-card-body">
+                            <h3>Doctoral (Ph.D.) Research</h3>
+                            <p>Rigorous, original research in Artificial Intelligence, Cyber-Physical Systems, and High-Performance Computing.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Research & Facilities with Laboratory Imagery -->
+            <section id="research">
+                <h2>Research &amp; Specialized Labs</h2>
+                <p>
+                    Our research clusters operate dedicated facilities for network simulation, embedded hardware prototyping,
+                    and intelligent software development.
+                </p>
+
+                <!-- Semantic Figure: Dedicated Research Lab Facility -->
+                <figure class="featured-figure">
+                    
+                    <figcaption>Figure 2: Advanced Cloud &amp; Distributed Systems Research Facility.</figcaption>
+                </figure>
+
+                <!-- Semantic Figure: Architecture Vector Diagram -->
+                <figure class="featured-figure">
+                    <svg width="600" height="180" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract computing architecture diagram">
+                        <rect width="600" height="180" fill="#f8f9fa" />
+                        <rect x="30" y="30" width="150" height="120" rx="6" fill="#c8102e" />
+                        <text x="105" y="95" fill="#ffffff" font-size="14" text-anchor="middle" font-family="sans-serif">Data Ingestion</text>
+                        <line x1="180" y1="90" x2="225" y2="90" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="5,5" />
+                        <rect x="225" y="30" width="150" height="120" rx="6" fill="#1a1a1a" />
+                        <text x="300" y="95" fill="#ffffff" font-size="14" text-anchor="middle" font-family="sans-serif">Processing Core</text>
+                        <line x1="375" y1="90" x2="420" y2="90" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="5,5" />
+                        <rect x="420" y="30" width="150" height="120" rx="6" fill="#495057" />
+                        <text x="495" y="95" fill="#ffffff" font-size="14" text-anchor="middle" font-family="sans-serif">Analytics &amp; UI</text>
+                    </svg>
+                    <figcaption>Figure 3: Modular Data Pipeline Architecture deployed in Cloud &amp; IoT Testbeds.</figcaption>
+                </figure>
+            </section>
+
+            <!-- Section 4: News & Events with Article Thumbnails -->
+            <section id="news">
+                <h2>Department Announcements</h2>
+
+                <article>
+                    <h3>Annual Student Hackathon Announced</h3>
+                    <p><small>Published: <time datetime="2025-04-10">April 10, 2025</time></small></p>
+                    
+                    <p>
+                        Registration is now open for the 48-hour algorithmic and web innovation hackathon.
+                        Teams of up to four students may sign up through the academic portal before the priority deadline.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Guest Lecture on Edge AI Architecture</h3>
+                    <p><small>Published: <time datetime="2025-03-28">March 28, 2025</time></small></p>
+
+                    <p>
+                        Join Dr. Sarah Lin from the National Institute of Computing for an interactive symposium on
+                        optimizing tensor runtimes on resource-constrained microcontrollers.
+                    </p>
+                </article>
+            </section>
+
+        </main>
+
+        <!-- Semantic Aside: Tangential Content / Sidebar -->
+        <aside aria-label="Department Resources and Quick Links">
+
+            <div class="aside-widget">
+                <h3>Quick Resources</h3>
+                <ul>
+                    <li><a href="#lab-schedules">Lab Equipment Schedules</a></li>
+                    <li><a href="#academic-calendar">Academic Calendar</a></li>
+                    <li><a href="#curriculum">Syllabus & Course Outlines</a></li>
+                    <li><a href="#internships">Industry Internship Cell</a></li>
+                </ul>
+            </div>
+
+            <div class="aside-widget">
+                <h3>Department Office Hours</h3>
+                <p><strong>Monday – Friday:</strong> 9:00 AM – 5:00 PM</p>
+                <div class="advising-box">
+                    <strong>Walk-in Advising:</strong> Wednesdays 2:00 PM – 4:00 PM in Room CS-204.
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Semantic Footer: Metadata, Contacts, and Copyright -->
+    <footer id="contact">
+        <div class="footer-content">
+            <section style="background: transparent; border: none; padding: 0; box-shadow: none;">
+                <h4>Contact Details</h4>
+                <address>
+                    Department of Computer Science &Engineering<br>
+                    Chitkara University, Punjab / Himachal Pradesh<br>
+                    Email: <a href="mailto:cse-admissions@chitkara.edu.in">cse-admissions@chitkara.edu.in</a><br>
+                    Phone: <a href="tel:+911762507084">+91 (1762) 507084</a>
+                </address>
+            </section>
+
+            <section style="background: transparent; border: none; padding: 0; box-shadow: none;">
+                <h4>Accreditations</h4>
+                <p style="font-size: 0.9rem; color: #ced4da;">NAAC A+ Accredited University with NIRF ranked engineering curriculum.</p>
+            </section>
+
+            <section style="background: transparent; border: none; padding: 0; box-shadow: none;">
+                <h4>Student Portals</h4>
+                <p style="font-size: 0.9rem; color: #ced4da;">Access Chalkpad, coding sandboxes, and department assignment submission repositories.</p>
+            </section>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Chitkara University, Department of Computer Science & Engineering. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html
