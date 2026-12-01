@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Selectors, Specificity &amp; Inheritance - Jasmeen Kaur</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    /* Element Selector: Typography & color cascade down to all children */
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      line-height: 1.6;
+      color: #2d3748; /* Naturally inherited by nested text */
+      background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+      min-height: 100vh;
+      padding: 25px 15px;
+    }
+    /* Grouping Selector (,): Shared styles for multiple headings */
+    h1, h2, h3 {
+      color: #1a202c;
+      margin-bottom: 8px;
+    }
+    /* Class Selector (.): Reusable card container styling */
+    .profile-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    /* ID Selector (#): Unique section styling for parent container */
+    #skills {
+      color: #0d9488; /* Sets parent teal color to test inheritance */
+    }
+    /* Descendant Combinator (space): Targets <em> inside <header> */
+    header p em {
+      color: #4a5568;
+      font-weight: 600;
+      font-style: normal;
+    }
+    /* Child Combinator (>): Targets only direct <li> children of .nav-list */
+    ul.nav-list > li {
+      display: inline-block;
+      margin-right: 15px;
+    }
+    /* Adjacent Sibling Combinator (+): First <p> directly following <h2> */
+    h2 + p {
+      font-weight: 600;
+      color: #4a5568;
+      margin-bottom: 8px;
+    }
+    /* General Sibling Combinator (~): Sibling <p.sub-text> after <h2> */
+    h2 ~ p.sub-text {
+      font-size: 0.92em;
+      color: #718096;
+      margin-top: 4px;
+    }
+    /* Attribute Presence [alt]: Targets images with an alt attribute */
+    img[alt] {
+      border: 3px solid #3182ce;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    /* Prefix Attribute Selector [href^="..."]: Direct mail links */
+    a[href^="mailto:"] {
+      color: #dd6b20;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a[href^="mailto:"]:hover {
+      text-decoration: underline;
+    }
+    /* Exact Attribute Selector [target="_blank"]: External tab links */
+    a[target="_blank"] {
+      color: #3182ce;
+      text-decoration: underline dotted;
+    }
+    /* Substring Attribute Selector [data-track*="..."]: Core subjects */
+    li[data-track*="core"] {
+      background-color: #ebf8ff;
+      border-left: 4px solid #3182ce;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      border-radius: 0 4px 4px 0;
+      list-style-position: inside;
+    }
+    /* Rule 1: Element Selector -> Specificity = (0, 0, 0, 1) */
+    p {
+      color: #718096;
+    }
+    /* Rule 2: Class Selector -> Specificity = (0, 0, 1, 0) - Overrides Rule 1 */
+    .lead-bio {
+      color: #3182ce;
+      font-size: 1.02em;
+    }
+    /* Rule 3: ID + Element Combinator -> Specificity = (0, 1, 0, 1) - WINS! */
+    #bio-summary p {
+      color: #0f766e;
+      background-color: #ccfbf1;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #99f6e4;
+    }
+    /* Non-inherited property (border-color) explicitly forced to inherit */
+    .inherited-box {
+      border: 2px solid;
+      border-color: inherit; /* Inherits teal (#0d9488) from #skills */
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 6px;
+      background-color: #f0fdfa;
+    }
+    /* General layout & section styles */
+    header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #edf2f7;
+    }
+    nav {
+      margin: 18px 0;
+      padding: 10px 14px;
+      background: #f7fafc;
+      border-radius: 6px;
+      text-align: center;
+    }
+    nav a {
+      color: #2b6cb0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover {
+      color: #1a365d;
+    }
+    section {
+      padding: 18px 0;
+      border-bottom: 1px solid #edf2f7;
+    }
+    footer {
+      margin-top: 20px;
+      font-size: 0.85em;
+      color: #a0aec0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-card">
+    <!-- HEADER: Element, Grouping, Attribute, and Descendant Selectors -->
+    <header>
+      <img src="profile.jpg.jpg" alt="Profile Picture of Jasmeen Kaur" width="100" height="100">
+      <h1>Jasmeen Kaur</h1>
+      <p><em>Undergraduate Student | Computer Science &amp; Engineering</em></p>
+      <p class="sub-text">Chitkara University, Punjab (Batch 2026–2030)</p>
+    </header>
+    <!-- NAVIGATION: Child Combinator target (ul.nav-list > li) -->
+    <nav>
+      <ul class="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#specificity">Specificity Clash</a></li>
+        <li><a href="#coursework">Coursework</a></li>
+        <li><a href="#skills">Inheritance</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- SECTION 1: Adjacent & General Sibling Combinators -->
+      <section id="about">
+        <h2>About Me</h2>
+        <!-- Adjacent Sibling Combinator target: h2 + p -->
+        <p>First-year B.E. Computer Science &amp; Engineering student at Chitkara University.</p>
+        <!-- General Sibling Combinator target: h2 ~ p.sub-text -->
+        <p class="sub-text">
+          Focusing on full-stack web standards, algorithmic problem-solving in C, and human-centered design thinking.
+        </p>
+      </section>
+      <!-- SECTION 2: Specificity Battle Arena -->
+      <section id="specificity">
+        <h2>Specificity Clash Demonstration</h2>
+        <div id="bio-summary">
+          <!-- Competed for by p (0,0,0,1), .lead-bio (0,0,1,0), and #bio-summary p (0,1,0,1) -->
+          <p class="lead-bio">
+            <strong>Active Style Result:</strong> This text renders in dark teal with a mint background.
+            The ID combinator <code>#bio-summary p</code> with specificity score $(0, 1, 0, 1)$ successfully overrides the class selector <code>.lead-bio</code> $(0, 0, 1, 0)$ and element selector <code>p</code> $(0, 0, 0, 1)$.
+          </p>
+        </div>
+      </section>
+      <!-- SECTION 3: Attribute Selectors ([data-track*="core"]) -->
+      <section id="coursework">
+        <h2>Core Coursework &amp; Attribute Selectors</h2>
+        <p>Subjects categorized using custom data attributes:</p>
+        <ul>
+          <li data-track="core-web">
+            <strong>26CSE0106:</strong> Introduction to Web Technologies (HTML5, CSS3, DOM)
+          </li>
+          <li data-track="core-prog">
+            <strong>26CSE0105:</strong> Structured Programming Concepts in C (Pointers, Memory, Recursion)
+          </li>
+          <li data-track="core-cs">
+            <strong>26CSE0107:</strong> Fundamentals of Computer Science (Architecture, OS Basics)
+          </li>
+          <li data-track="math">
+            <strong>25APS0101:</strong> Engineering Mathematics (Linear Algebra, Calculus)
+          </li>
+        </ul>
+      </section>
+      <!-- SECTION 4: CSS Inheritance Demo -->
+      <section id="skills">
+        <h2>CSS Property Inheritance in Action</h2>
+        <p>The parent <code>#skills</code> defines text color as teal (<code>#0d9488</code>). Text inherits this color automatically.</p>
+        
+        <!-- Demonstrates explicit border-color inheritance -->
+        <div class="inherited-box">
+          <p>
+            <strong>Inheritance Box:</strong> Text color cascades naturally. Because <code>border-color</code> is non-inherited by default, <code>border-color: inherit;</code> was used to dynamically match the parent!
+          </p>
+        </div>
+      </section>
+      <!-- SECTION 5: Attribute Selector ([href^="mailto:"] & [target="_blank"]) -->
+      <section id="contact">
+        <h2>Contact Details</h2>
+        <p>Direct communication links styled via attribute selectors:</p>
+        <ul>
+          <li>Email: <a href="mailto:jasmeen0075.becse26@chitkara.edu.in">jasmeen0075.becse26@chitkara.edu.in</a></li>
+          <li>GitHub: <a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com/jasmeen-kaur</a></li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p>&copy; 2026 Jasmeen Kaur. Lab Experiment 3 - Introduction to Web Technologies.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
