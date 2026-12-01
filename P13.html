@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Algorithm 2026 - University Event</title>
+    <style>
+        /* Simple, easy-to-read CSS */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #f7f7f7;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header with university red theme */
+        header {
+            background-color: #c8102e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        header img {
+            height: 50px;
+            background-color: white;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        /* Simple Navigation Bar */
+        nav {
+            background-color: #222;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffcccc;
+        }
+
+        /* Clean content boxes */
+        section, aside {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        h2 {
+            color: #c8102e;
+            border-bottom: 2px solid #c8102e;
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+
+        /* Keep media responsive */
+        img, video, audio {
+            max-width: 100%;
+            display: block;
+            margin-top: 10px;
+        }
+
+        figure {
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        figcaption {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        /* Simple Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER: Branding and Event Name -->
+    <header>
+        <img src="Chitkara_Logo.jpg" alt="Chitkara University Logo">
+        <h1>Algorithm 2026</h1>
+        <p>Annual National University Fest | Chitkara University</p>
+    </header>
+
+    <!-- 2. NAVIGATION: In-page menu links -->
+    <nav>
+        <a href="#about">About</a>
+        <a href="#image">Poster</a>
+        <a href="#video">Video</a>
+        <a href="#audio">Audio</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- 3. MAIN CONTENT AREA -->
+    <main>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About the Event</h2>
+            <p>Welcome to <strong>Algorithm 2026</strong>! Join us for two exciting days of coding hackathons, robotics challenges, gaming competitions, and live musical performances.</p>
+        </section>
+
+        <!-- Image Section using <figure> and <figcaption> -->
+        <section id="image">
+            <h2>Event Banner (Image)</h2>
+            <figure>
+                <img src="event_banner.jpg" alt="Algorithm 2026 Inauguration Stage">
+                <figcaption>Figure 1: Main Stage at Chitkara University Exploretorium</figcaption>
+            </figure>
+        </section>
+
+        <!-- Video Section using <video> -->
+        <section id="video">
+            <h2>Event Promo (Video)</h2>
+            <p>Watch the official teaser trailer:</p>
+            <video controls width="600" height="600" poster="event_banner.jpg">
+                <source src="hackathon.mp4" type="video/mp4"> 
+                Your browser does not support the video tag.
+            </video>
+        </section>
+
+        <!-- Audio Section using <audio> -->
+        <section id="audio">
+            <h2>Festival Theme Song (Audio)</h2>
+            <p>Listen to the official theme anthem:</p>
+            <audio controls>
+                <source src="Tu Chahiye.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </section>
+
+    </main>
+
+    <!-- 4. ASIDE: Sidebar for Extra Details -->
+    <aside id="contact">
+        <h2>Event Details</h2>
+        <p><strong>Dates:</strong> December 18–19, 2026</p>
+        <p><strong>Location:</strong> Turing Block, Chitkara University</p>
+        <p><strong>Email:</strong> <a href="mailto:algorithm@chitkara.edu.in">algorithm@chitkara.edu.in</a></p>
+    </aside>
+
+    <!-- 5. FOOTER: Copyright notice -->
+    <footer>
+        <p>&copy; 2025 Chitkara University. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
